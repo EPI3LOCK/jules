@@ -3,11 +3,179 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projet Jules - Accueil</title>
+  <title>Projet Jules - Spots & Session</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <main class="max-w-5xl mx-auto px-4 py-5 md:py-8 space-y-6">
+    <!-- En-tête compact mobile-first -->
+    <header class="bg-gradient-to-br from-sky-600 via-sky-700 to-cyan-700 text-white rounded-2xl p-5 md:p-7 shadow-md">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
+            Surfrider Foundation Europe · Compagnon de session
+          </span>
+          <h1 class="mt-2.5 text-2xl md:text-3xl font-extrabold tracking-tight">
+            Avant d'aller à l'eau
+          </h1>
+          <p class="mt-1 text-sm md:text-base text-sky-100 max-w-2xl">
+            Consultez les conditions de votre spot, lancez le chronomètre pendant votre session, puis déclarez vos observations en 30 secondes.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 self-start md:self-center">
+          <div class="bg-white/15 backdrop-blur rounded-xl px-4 py-2.5 text-center">
+            <span id="home-sessions-count" class="block text-xl font-extrabold leading-none">0</span>
+            <span class="block text-[11px] text-sky-100 mt-1">sessions suivies</span>
+          </div>
+          <a href="session.html"
+             class="bg-white text-sky-700 hover:bg-sky-50 font-bold text-sm px-4 py-3 rounded-xl shadow-sm transition-colors whitespace-nowrap">
+            Déclarer sans chrono →
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Grille principale : choix du spot + chronomètre -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Colonne gauche : sélection et fiche conditions du spot -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 md:p-5 shadow-sm">
+          <label for="spot-select" class="block text-sm font-bold text-slate-700 mb-2">
+            Choisir un spot
+          </label>
+          <select id="spot-select"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+          </select>
+
+          <!-- Raccourcis rapides des spots -->
+          <div id="spot-pills" class="flex flex-wrap gap-2 mt-3" aria-label="Accès rapide aux spots"></div>
+        </div>
+
+        <!-- Fiche détaillée du spot sélectionné -->
+        <article id="spot-details" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm jules-fade-in">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <p id="spot-region" class="text-xs font-bold uppercase tracking-wider text-sky-600"></p>
+              <h2 id="spot-title" class="text-xl font-extrabold text-slate-900 mt-0.5"></h2>
+            </div>
+            <span id="spot-status"
+                  class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
+            <div class="rounded-xl bg-slate-50 border border-slate-100 p-3">
+              <span class="block text-[11px] font-semibold uppercase text-slate-400">Météo</span>
+              <span id="spot-meteo" class="block text-sm font-bold text-slate-800 mt-1"></span>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-100 p-3">
+              <span class="block text-[11px] font-semibold uppercase text-slate-400">Houle</span>
+              <span id="spot-houle" class="block text-sm font-bold text-slate-800 mt-1"></span>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-100 p-3">
+              <span class="block text-[11px] font-semibold uppercase text-slate-400">Marée</span>
+              <span id="spot-maree" class="block text-sm font-bold text-slate-800 mt-1"></span>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-100 p-3">
+              <span class="block text-[11px] font-semibold uppercase text-slate-400">Vent</span>
+              <span id="spot-vent" class="block text-sm font-bold text-slate-800 mt-1"></span>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-100 p-3">
+              <span class="block text-[11px] font-semibold uppercase text-slate-400">Fond marin</span>
+              <span id="spot-fond" class="block text-sm font-bold text-slate-800 mt-1"></span>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-100 p-3">
+              <span class="block text-[11px] font-semibold uppercase text-slate-400">Eau</span>
+              <span id="spot-water-temp" class="block text-sm font-bold text-slate-800 mt-1"></span>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-xl bg-sky-50 border border-sky-100 p-3.5 text-sm text-sky-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <p id="spot-conseil" class="leading-snug"></p>
+            <a id="spot-webcam" href="#" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-sky-700 bg-white border border-sky-200 hover:bg-sky-100 px-3 py-2 rounded-lg whitespace-nowrap transition-colors">
+              Voir webcam ↗
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Colonne droite : chronomètre de session -->
+      <aside class="lg:col-span-5 space-y-4">
+        <div id="timer-card" class="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-extrabold text-slate-900">Chronomètre de session</h2>
+            <span id="timer-badge"
+                  class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+              Prêt
+            </span>
+          </div>
+          <p class="text-sm text-slate-500 mt-1">
+            Mesurez votre temps à l'eau : à la fin, le formulaire Surfrider est pré-rempli automatiquement.
+          </p>
+
+          <!-- Affichage du chrono -->
+          <div class="my-5 rounded-2xl bg-slate-900 text-white p-5 text-center">
+            <span class="block text-xs uppercase tracking-widest text-sky-300 font-semibold">
+              Durée écoulée
+            </span>
+            <div id="timer-display" class="text-4xl md:text-5xl font-mono font-extrabold tracking-wider mt-1">
+              00:00:00
+            </div>
+            <div class="mt-3 flex items-center justify-center gap-4 text-xs text-slate-300">
+              <span>Spot : <strong id="timer-spot-label" class="text-white">-</strong></span>
+              <span>Début : <strong id="timer-start-label" class="text-white">--:--</strong></span>
+            </div>
+          </div>
+
+          <!-- Boutons d'action -->
+          <div class="space-y-2.5">
+            <button id="btn-start-timer" type="button"
+                    class="w-full py-3.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-bold text-base shadow-sm transition-all">
+              Démarrer la session
+            </button>
+
+            <button id="btn-stop-timer" type="button"
+                    class="hidden w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-base shadow-sm transition-all">
+              Terminer la session et déclarer →
+            </button>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button id="btn-cancel-timer" type="button"
+                      class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 px-2 py-1.5 rounded-lg hover:bg-rose-50 transition-colors">
+                Annuler le chrono
+              </button>
+              <a id="btn-direct-declare" href="session.html"
+                 class="ml-auto text-xs font-bold text-sky-700 hover:underline py-1.5">
+                Saisir manuellement sur ce spot →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rappel rapide du défi Jules / Surfrider -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm text-amber-950">
+          <p class="font-bold flex items-center gap-2">
+            <span>🌊</span> Pourquoi déclarer chaque session ?
+          </p>
+          <p class="mt-1 text-xs md:text-sm text-amber-900 leading-relaxed">
+            Les pratiquants vont à l'eau toute l'année, pas seulement l'été. Vos retours aident Surfrider à documenter la fréquentation et la santé du littoral sur 12 mois.
+          </p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a href="dashboard.html" class="text-xs font-bold text-amber-900 underline">
+              Voir les stats Surfrider
+            </a>
+            <span class="text-amber-400">•</span>
+            <a href="game.html" class="text-xs font-bold text-amber-900 underline">
+              Jouer au mini-jeu Jules
+            </a>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
   <script src="js/navbar.js"></script>
   <script src="js/data.js"></script>
   <script src="js/spots.js"></script>
